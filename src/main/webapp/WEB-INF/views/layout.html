@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Quản lý Sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+
+    <!-- Header Fragment -->
+    <header class="header" th:fragment="header">
+        <h1>TechStore Manager</h1>
+        <nav>
+            <a th:href="@{/products}">Danh sách</a>
+            <a th:href="@{/products/create}">Thêm mới</a>
+        </nav>
+    </header>
+
+    <!-- Footer Fragment -->
+    <footer class="footer" th:fragment="footer">
+        &copy; 2026 TechStore Manager. Built with Spring MVC & Thymeleaf.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Chi tiết Sản phẩm')"></head>
+<body>
+    <header th:replace="layout :: header"></header>
+
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2 class="card-title">Chi tiết Sản phẩm</h2>
+            
+            <table class="table-wrapper">
+                <tr>
+                    <th style="width: 30%; background: transparent; border-bottom: 1px solid var(--border-color); padding: 15px 0;">Mã Sản phẩm:</th>
+                    <td th:text="${product.id}" style="border-bottom: 1px solid var(--border-color); font-weight: 600; font-size: 1.1rem; color: var(--text-muted);"></td>
+                </tr>
+                <tr>
+                    <th style="background: transparent; border-bottom: 1px solid var(--border-color); padding: 15px 0;">Tên Sản phẩm:</th>
+                    <td th:text="${product.name}" style="border-bottom: 1px solid var(--border-color); font-weight: 700; font-size: 1.25rem; color: var(--primary);"></td>
+                </tr>
+                <tr>
+                    <th style="background: transparent; border-bottom: 1px solid var(--border-color); padding: 15px 0;">Đơn giá ($):</th>
+                    <td th:text="${product.price}" style="border-bottom: 1px solid var(--border-color); font-weight: 700; font-size: 1.25rem; color: var(--accent);"></td>
+                </tr>
+                <tr>
+                    <th style="background: transparent; border: none; padding: 15px 0;">Tồn kho:</th>
+                    <td th:text="${product.quantity}" style="border: none; font-weight: 600; font-size: 1.1rem; color: var(--text-main);"></td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <a th:href="@{/products/{id}/edit(id=${product.id})}" class="btn btn-primary">Chỉnh sửa</a>
+                <a th:href="@{/products}" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

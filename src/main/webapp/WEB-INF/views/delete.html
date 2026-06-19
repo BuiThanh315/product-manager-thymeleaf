@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Xóa Sản phẩm')"></head>
+<body>
+    <header th:replace="layout :: header"></header>
+
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <h2 class="card-title" style="color: var(--danger);">Xác nhận Xóa</h2>
+            <p style="margin-bottom: 20px;">Bạn có chắc chắn muốn xóa sản phẩm <strong th:text="${product.name}"></strong> không?</p>
+            
+            <form th:action="@{/products/delete}" th:object="${product}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 10px;">
+                    <button type="submit" class="btn btn-danger">Xác nhận Xóa</button>
+                    <a th:href="@{/products}" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

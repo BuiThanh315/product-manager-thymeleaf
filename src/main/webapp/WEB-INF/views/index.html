@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Danh sách Sản phẩm')"></head>
+<body>
+    <header th:replace="layout :: header"></header>
+
+    <div class="container">
+        <div th:if="${successMessage}" class="alert alert-success">
+            <span th:text="${successMessage}"></span>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Danh sách Sản phẩm</h2>
+            
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <form th:action="@{/products}" method="get" style="display: flex; gap: 10px;">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm theo tên..." class="form-control" style="width: 250px; display: inline-block;">
+                    <button type="submit" class="btn btn-secondary">Tìm kiếm</button>
+                    <a th:if="${keyword != null and keyword != ''}" th:href="@{/products}" class="btn btn-secondary" style="margin-left: 5px;">Hủy</a>
+                </form>
+                <a th:href="@{/products/create}" class="btn btn-primary" style="background-color: var(--accent);">+ Thêm Sản phẩm</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá ($)</th>
+                            <th>Số lượng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="product, status : ${products}">
+                            <td th:text="${status.count}"></td>
+                            <td th:text="${product.name}" style="font-weight: 500; color: #111827;"></td>
+                            <td th:text="${product.price}"></td>
+                            <td th:text="${product.quantity}"></td>
+                            <td class="action-links">
+                                <a class="view" th:href="@{/products/{id}/view(id=${product.id})}">Xem</a>
+                                <a class="edit" th:href="@{/products/{id}/edit(id=${product.id})}">Sửa</a>
+                                <a class="delete" th:href="@{/products/{id}/delete(id=${product.id})}">Xóa</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div th:if="${#lists.isEmpty(products)}" style="text-align: center; padding: 40px; color: #6b7280;">
+                Không có sản phẩm nào.
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>
